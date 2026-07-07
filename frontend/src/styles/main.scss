@@ -1,0 +1,17 @@
+@use 'reset';
+@use 'variables';
+
+body {
+  font-family: var(--font-body), sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-header), sans-serif;
+  font-weight: 400;
+  letter-spacing: 1px;
+}

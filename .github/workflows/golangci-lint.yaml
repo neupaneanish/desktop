@@ -1,0 +1,57 @@
+name: golangci-lint.yaml
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - main.go
+      - go.mod
+      - go.sum
+      - internal/**
+      - golangci-lint.yaml
+      - .golangci.yaml
+  pull_request:
+    branches: [ main ]
+    paths:
+      - main.go
+      - go.mod
+      - go.sum
+      - internal/**
+      - golangci-lint.yaml
+      - .golangci.yaml
+
+permissions:
+  contents: read
+
+jobs:
+  golangci:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Configure Git to use HTTPS
+        run: git config --global url."https://github.com/".insteadOf "git@github.com:"
+
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          submodules: true
+
+      - name: Setup Go
+        uses: actions/setup-go@v6
+        with:
+          go-version: stable
+
+      - name: Setup Buf CLI
+        uses: bufbuild/buf-action@v1
+        with:
+          setup_only: true
+
+      - name: Run Buf Generate
+        run: buf generate
+
+      - name: Install dependencies
+        run: go mod download
+
+      - name: Run golangci-lint
+        uses: golangci/golangci-lint-action@v9
+        with:
+          version: v2.12

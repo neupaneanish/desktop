@@ -1,0 +1,15 @@
+{
+	"fixed": {
+		"file_version": "0.1.0"
+	},
+	"info": {
+		"0000": {
+			"ProductVersion": "0.1.0",
+			"CompanyName": "Tuin Technologies",
+			"FileDescription": "A desktop application",
+			"LegalCopyright": "© 2026, Tuin Technologies",
+			"ProductName": "My Product",
+			"Comments": "This is a comment"
+		}
+	}
+}
