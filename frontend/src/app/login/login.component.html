@@ -1,0 +1,59 @@
+<div class="login">
+  <div class="auth-header">
+    <h2>Welcome Back!</h2>
+  </div>
+
+  @if (errorMessage()) {
+    <div class="error-message">
+      <p>{{errorMessage()}}</p>
+    </div>
+  }
+
+  <form (submit)="onSubmit($event)" class="form">
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input
+        [formField]="loginForm.email"
+        id="email"
+        placeholder="Enter an email"
+        type="email"
+      />
+      <div class="errors">
+        @if (loginForm.email().invalid() && loginForm.email().touched()) {
+          <div class="error">
+            @for (error of loginForm.email().errors(); track error.kind) {
+              <span>{{ error.message }}</span>
+            }
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input
+        [formField]="loginForm.password"
+        id="password"
+        placeholder="Enter a password"
+        type="password"
+      />
+      <div class="errors">
+        @if (loginForm.password().invalid() && loginForm.password().touched()) {
+          <div class="error">
+            @for (error of loginForm.password().errors(); track error.kind) {
+              <span>{{ error.message }}</span>
+            }
+          </div>
+        }
+      </div>
+    </div>
+    <button [disabled]="loginForm().invalid()" class="btn-primary" type="submit">
+      Log In
+    </button>
+  </form>
+
+  <div class="footer">
+    <div><a class="signup" routerLink="/auth/signup">Don't have account? Signup</a></div>
+    <div><a class="forget-password" routerLink="/auth/forget-password">Forget Password?</a></div>
+  </div>
+</div>

@@ -2,16 +2,16 @@ package main
 
 import (
 	"embed"
-	"log"
 	"os"
-	"strings"
 
 	"github.com/wailsapp/wails/v3/pkg/application"
+	"neupaneanish.com.np/desktop/internal/token"
+	"neupaneanish.com.np/desktop/internal/transport"
 )
 
 const (
-	width  = 1000
-	height = 618
+	width  = 1280
+	height = 720
 )
 
 //go:embed all:frontend/dist
@@ -19,20 +19,34 @@ var assets embed.FS
 
 func main() {
 	appName := os.Getenv("APP_NAME")
-	apiURL := os.Getenv("API_URL")
-	if strings.TrimSpace(apiURL) == "" {
-		log.Fatalf("API_URL is required")
-	}
 	app := application.New(application.Options{
 		Name:        appName,
-		Description: "A demo of using raw HTML & CSS",
-		Services:    []application.Service{},
+		Description: "A Desktop App",
 		Assets: application.AssetOptions{
 			Handler: application.AssetFileServerFS(assets),
 		},
 		Mac: application.MacOptions{
 			ApplicationShouldTerminateAfterLastWindowClosed: true,
 		},
+	})
+
+	ctx := app.Context()
+
+	tokenManager := token.New(ctx, appName)
+
+	client, clientErr := transport.NewTransport(ctx, tokenManager)
+	if clientErr != nil {
+		app.Logger.Error("failed to initialize transport:", "error", clientErr)
+		os.Exit(1)
+	}
+
+	app.RegisterService(application.NewService(client.ExternalAuth))
+	app.RegisterService(application.NewService(client.GatewayAuth))
+
+	app.OnShutdown(func() {
+		if client != nil {
+			_ = client.Close()
+		}
 	})
 
 	app.Window.NewWithOptions(application.WebviewWindowOptions{
@@ -48,9 +62,14 @@ func main() {
 		URL: "/",
 	})
 
-	err := app.Run()
+	go func() {
+		app.Event.Emit("authenticated", tokenManager.IsAuthenticated)
+		app.Event.Emit("session", tokenManager.SessionExpired)
+	}()
 
+	err := app.Run()
 	if err != nil {
-		log.Fatal(err)
+		app.Logger.Error("App run", "error", err)
+		os.Exit(1)
 	}
 }

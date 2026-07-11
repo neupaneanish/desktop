@@ -45,3 +45,4 @@ Thumbs.db
 
 # Wails Binding
 bindings
+!/src/app/login/

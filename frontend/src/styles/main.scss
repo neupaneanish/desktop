@@ -2,6 +2,7 @@
 @use 'variables';
 
 body {
+  background-color: light-dark(var(--color-white), var(--color-dark));
   font-family: var(--font-body), sans-serif;
   font-size: 16px;
   line-height: 1.5;
@@ -14,4 +15,104 @@ h3 {
   font-family: var(--font-header), sans-serif;
   font-weight: 400;
   letter-spacing: 1px;
+}
+
+.hr-crimson {
+  border: 2px solid var(--color-crimson);
+  border-radius: 0.1rem;
+}
+
+.hr-orange {
+  border: 2px solid var(--color-orange);
+  border-radius: 0.1rem;
+}
+
+.error-message {
+  font-weight: 600;
+  text-align: center;
+  border: 2px solid var(--color-error);
+  border-radius: 0.25rem;
+  color: var(--color-error);
+
+  p {
+    padding: 0.5rem;
+  }
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  .form-group {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+
+    label {
+      display: block;
+      color: light-dark(var(--color-dark), var(--color-white));
+      margin-bottom: 0.1rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid light-dark(var(--color-dark), var(--color-white));
+      border-radius: 0.25rem;
+      box-sizing: border-box;
+      transition: all 0.2s ease;
+      background-color: light-dark(var(--color-white), var(--color-dark));
+
+      &::placeholder {
+        color: #a1a1a6;
+      }
+
+      &:focus {
+        outline: none;
+        border-color: var(--color-blue);
+        box-shadow: 0 0 0 1px light-dark(color-mix(in srgb, var(--color-blue) 85%, black), color-mix(in srgb, var(--color-blue) 85%, transparent));
+      }
+    }
+
+    .errors {
+      min-height: 1.5rem;
+
+      .error {
+        span {
+          font-size: 0.85rem;
+          color: var(--color-error);
+        }
+      }
+    }
+  }
+}
+
+.auth-header {
+  text-align: center;
+  font-size: 2.5rem;
+  color: light-dark(var(--color-crimson), var(--color-white));
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 0.85rem;
+  background-color: var(--color-blue);
+  color: var(--color-white);
+  border: none;
+  border-radius: 0.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  text-align: center;
+
+  &:hover {
+    background-color: light-dark(color-mix(in srgb, var(--color-blue) 85%, black), color-mix(in srgb, var(--color-blue) 85%, transparent));
+  }
+
+  &:disabled {
+    background-color: color-mix(in srgb, var(--color-blue) 50%, black);
+    cursor: not-allowed;
+  }
 }
