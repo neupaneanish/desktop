@@ -33,9 +33,36 @@ h3 {
   border: 2px solid var(--color-error);
   border-radius: 0.25rem;
   color: var(--color-error);
+  padding: 0.5rem;
 
-  p {
-    padding: 0.5rem;
+  &.fade-in-slide {
+    animation: slideIn 200ms ease-out both;
+  }
+
+  &.fade-out-slide {
+    animation: slideOut 150ms ease-in both;
+  }
+
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateY(-0.5rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideOut {
+    from {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    to {
+      opacity: 0;
+      transform: translateY(-0.5rem);
+    }
   }
 }
 

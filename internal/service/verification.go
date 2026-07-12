@@ -2,9 +2,7 @@ package service
 
 import (
 	"context"
-	"errors"
 
-	"google.golang.org/grpc/status"
 	externalAuthenticationv1 "neupaneanish.com.np/desktop/internal/protobuf/external/authentication/v1"
 	"neupaneanish.com.np/desktop/internal/utils"
 )
@@ -17,7 +15,7 @@ func (s *ExternalAuthenticationService) Verification(
 
 	res, err := s.client.Verification(ctx, req)
 	if err != nil {
-		return nil, errors.New(status.Convert(err).Message())
+		return nil, utils.ErrorMapToJSON(err)
 	}
 
 	return res, nil

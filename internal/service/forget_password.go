@@ -2,9 +2,8 @@ package service
 
 import (
 	"context"
-	"errors"
 
-	"google.golang.org/grpc/status"
+	"google.golang.org/grpc/codes"
 	externalAuthenticationv1 "neupaneanish.com.np/desktop/internal/protobuf/external/authentication/v1"
 	"neupaneanish.com.np/desktop/internal/utils"
 )
@@ -22,7 +21,7 @@ func (s *ExternalAuthenticationService) ForgetPassword(
 
 	res, err := s.client.ForgetPassword(ctx, req)
 	if err != nil {
-		return nil, errors.New(status.Convert(err).Message())
+		return nil, utils.ErrorMapToJSON(err)
 	}
 
 	forgetPasswordResponse := &ForgetPasswordResponse{}
@@ -33,7 +32,7 @@ func (s *ExternalAuthenticationService) ForgetPassword(
 	case *externalAuthenticationv1.ForgetPasswordResponse_Verification:
 		forgetPasswordResponse.Verification = response.Verification
 	default:
-		return nil, errors.New("somethings went wrong")
+		return nil, utils.ErrorString(codes.Unknown, "Something went wrong")
 	}
 
 	return forgetPasswordResponse, nil

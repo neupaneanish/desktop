@@ -1,15 +1,15 @@
 <div class="login">
   <div class="auth-header">
-    <h2>Welcome Back!</h2>
+    <h2>Welcome Back</h2>
   </div>
 
   @if (errorMessage()) {
-    <div class="error-message">
-      <p>{{errorMessage()}}</p>
+    <div class="error-message" animate.enter="fade-in-slide" animate.leave="fade-out-slide">
+      {{ errorMessage() }}
     </div>
   }
 
-  <form (submit)="onSubmit($event)" class="form">
+  <form [formRoot]="loginForm" class="form">
     <div class="form-group">
       <label for="email">Email</label>
       <input
@@ -47,8 +47,16 @@
         }
       </div>
     </div>
-    <button [disabled]="loginForm().invalid()" class="btn-primary" type="submit">
-      Log In
+    <button
+      [disabled]="loginForm().invalid() ||loginForm().submitting()"
+      class="btn-primary"
+      type="submit"
+    >
+      @if (loginForm().submitting()) {
+        Loading...
+      } @else {
+        Login
+      }
     </button>
   </form>
 

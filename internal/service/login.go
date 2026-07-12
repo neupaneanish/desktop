@@ -2,9 +2,8 @@ package service
 
 import (
 	"context"
-	"errors"
 
-	"google.golang.org/grpc/status"
+	"google.golang.org/grpc/codes"
 	externalAuthenticationv1 "neupaneanish.com.np/desktop/internal/protobuf/external/authentication/v1"
 	"neupaneanish.com.np/desktop/internal/utils"
 )
@@ -22,7 +21,7 @@ func (s *ExternalAuthenticationService) Login(
 
 	response, err := s.client.Login(ctx, req)
 	if err != nil {
-		return nil, errors.New(status.Convert(err).Message())
+		return nil, utils.ErrorMapToJSON(err)
 	}
 
 	loginResponse := &LoginResponse{}
@@ -30,14 +29,14 @@ func (s *ExternalAuthenticationService) Login(
 	switch res := response.GetResponse().(type) {
 	case *externalAuthenticationv1.LoginResponse_Token:
 		if setErr := s.tokenManager.SetToken(res.Token); setErr != nil {
-			return nil, errors.New(setErr.Error())
+			return nil, utils.ErrorString(codes.Internal, "Application setup error. Contact support.")
 		}
 	case *externalAuthenticationv1.LoginResponse_Totp:
 		loginResponse.TwoFactor = res.Totp
 	case *externalAuthenticationv1.LoginResponse_Verification:
 		loginResponse.Verification = res.Verification
 	default:
-		return nil, errors.New("something went wrong")
+		return nil, utils.ErrorString(codes.Unknown, "Something went wrong")
 	}
 
 	return loginResponse, nil
